@@ -1,8 +1,6 @@
 package com.inventory.repository;
 
-import com.inventory.model.Category;
 import com.inventory.model.Item;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -76,8 +74,8 @@ public class InventoryRepository {
                 int id = Integer.parseInt(parts[0]);
                 int quantity = Integer.parseInt(parts[2]);
                 double price = Double.parseDouble(parts[3]);
-                Category category = Category.valueOf(parts[4]);
-                loaded.put(id, new Item(id, parts[1], quantity, price, category));
+                //Category category = Category.(parts[4]);
+                // loaded.put(id, new Item(id, parts[1], quantity, price, category));
                 maxId = Math.max(maxId, id);
             } catch (IllegalArgumentException e) {
                 // NumberFormatException and Category.valueOf's error are both subclasses of this

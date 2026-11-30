@@ -2,7 +2,7 @@ package com.inventory.model;
 
 /** Plain data class: represents one product in the inventory. */
 public class Item {
-    private int id;
+    private final int id;
     private String name;
     private int quantity;
     private double price;
