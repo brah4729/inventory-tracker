@@ -1,7 +1,6 @@
 package com.inventory.ui;
 
 import com.inventory.exception.OutOfStockException;
-import com.inventory.model.Category;
 import com.inventory.model.Item;
 import com.inventory.service.InventoryService;
 import com.inventory.service.ItemSorter.SortBy;
@@ -34,7 +33,7 @@ public class ConsoleMenu {
             try {
                 switch (choice) {
                     case "1" -> addItem();
-                    case "2" -> listAllItems();
+                    // case "2" -> listAllItems();
                     case "3" -> addStock();
                     case "4" -> removeStock();
                     case "5" -> searchItems();
@@ -82,12 +81,12 @@ public class ConsoleMenu {
         if (price.isEmpty()) {
             return;
         }
-        Optional<Category> category = readCategory("Pick category number");
-        if (category.isEmpty()) {
-            return;
-        }
-        Item item = service.addItem(name.get(), quantity.get(), price.get(), category.get());
-        System.out.println("Added: " + item);
+        // Optional<Category> category = readCategory("Pick category number");
+        // if (category.isEmpty()) {
+        //     return;
+        // }
+        // Item item = service.addItem(name.get(), quantity.get(), price.get(), category.get());
+        // System.out.println("Added: " + item);
     }
 
     private void addStock() {
@@ -152,17 +151,17 @@ public class ConsoleMenu {
         }
     }
 
-    private void listAllItems() {
-        if (service.getAllItems().isEmpty()) {
-            System.out.println("(no items)");
-            return;
-        }
-        Optional<SortBy> sortBy = readSortBy();
-        if (sortBy.isEmpty()) {
-            return;
-        }
-        listItems(service.getSortedItems(sortBy.get()));
-    }
+    // private void listAllItems() {
+    //     if (service.getAllItems().isEmpty()) {
+    //         System.out.println("(no items)");
+    //         return;
+    //     }
+    //     Optional<SortBy> sortBy = readSortBy();
+    //     if (sortBy.isEmpty()) {
+    //         return;
+    //     }
+    //     listItems(service.getSortedItems(sortBy.get()));
+    // }
 
     private void listItems(List<Item> items) {
         if (items.isEmpty()) {
@@ -244,27 +243,27 @@ public class ConsoleMenu {
         }
     }
 
-    private Optional<Category> readCategory(String prompt) {
-        Category[] values = Category.values();
-        System.out.println("Categories:");
-        for (int i = 0; i < values.length; i++) {
-            System.out.println("  " + (i + 1) + ". " + values[i]);
-        }
-        while (true) {
-            System.out.print(prompt + " (or 'b' to go back): ");
-            String input = scanner.nextLine().trim();
-            if (input.equalsIgnoreCase("b")) {
-                return Optional.empty();
-            }
-            try {
-                int choice = Integer.parseInt(input);
-                if (choice >= 1 && choice <= values.length) {
-                    return Optional.of(values[choice - 1]);
-                }
-                System.out.println("Out of range.");
-            } catch (NumberFormatException e) {
-                System.out.println("Please enter a whole number.");
-            }
-        }
-    }
+    // private Optional<Category> readCategory(String prompt) {
+    //     Category[] values = Category.values();
+    //     System.out.println("Categories:");
+    //     for (int i = 0; i < values.length; i++) {
+    //         System.out.println("  " + (i + 1) + ". " + values[i]);
+    //     }
+    //     while (true) {
+    //         System.out.print(prompt + " (or 'b' to go back): ");
+    //         String input = scanner.nextLine().trim();
+    //         if (input.equalsIgnoreCase("b")) {
+    //             return Optional.empty();
+    //         }
+    //         try {
+    //             int choice = Integer.parseInt(input);
+    //             if (choice >= 1 && choice <= values.length) {
+    //                 return Optional.of(values[choice - 1]);
+    //             }
+    //             System.out.println("Out of range.");
+    //         } catch (NumberFormatException e) {
+    //             System.out.println("Please enter a whole number.");
+    //         }
+    //     }
+    // }
 }

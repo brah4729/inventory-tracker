@@ -66,9 +66,9 @@ public class InventoryService {
         return repository.findAll();
     }
 
-    public List<Item> getSortedItems(ItemSorter.SortBy sortBy) {
-        return ItemSorter.sort(repository.findAll(), sortBy);
-    }
+    // public List<Item> getSortedItems(ItemSorter.SortBy sortBy) {
+    //     return ItemSorter.sort(repository.findAll(), sortBy);
+    // }
 
     public List<Item> searchItems(String keyword) {
         if (keyword == null || keyword.isBlank()) {
