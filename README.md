@@ -8,7 +8,7 @@ Console app in plain Java (no libraries).
     javac -d out $(find src -name "*.java")
     java -cp out com.inventory.Main
 
-## Run with db enabled version 
+## Run with db enabled version
 
     javac -cp lib/mariadb-java-client-4.0.0.jar -d out $(find src -name "*.java")
     sudo systemctl start mariadb

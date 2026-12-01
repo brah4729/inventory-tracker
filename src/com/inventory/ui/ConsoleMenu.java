@@ -33,14 +33,14 @@ public class ConsoleMenu {
             try {
                 switch (choice) {
                     case "1" -> addItem();
-                    // case "2" -> listAllItems();
+                    case "2" -> listAllItems();
                     case "3" -> addStock();
                     case "4" -> removeStock();
                     case "5" -> searchItems();
                     case "6" -> listItems(service.getLowStockItems(LOW_STOCK_THRESHOLD));
                     case "7" -> deleteItem();
-                    case "8" -> saveItems();
-                    case "9" -> loadItems();
+                    case "8" -> saveDatabase();
+                    case "9" -> loaddatabase();
                     case "0" -> running = false;
                     default -> System.out.println("Invalid choice, try again.");
                 }
@@ -132,36 +132,36 @@ public class ConsoleMenu {
         System.out.println("Item deleted.");
     }
 
-    private void saveItems() {
+    private void saveDatabase() {
         try {
-            service.save(SAVE_FILE);
-            System.out.println("Saved to " + SAVE_FILE.toAbsolutePath());
+            service.saveToDatabase();
+            System.out.println("Item saved to database.");
         } catch (IOException e) {
-            System.out.println("Could not save: " + e.getMessage());
+            System.out.println("Error saving to database: " + e.getMessage());
         }
     }
 
-    private void loadItems() {
+    private void loaddatabase() {
         try {
-            service.load(SAVE_FILE);
-            System.out.println("Loaded " + service.getAllItems().size()
-                    + " item(s) from " + SAVE_FILE.toAbsolutePath());
+            service.loadFromDatabase();
+            System.out.println("Items loaded from database.");
         } catch (IOException e) {
-            System.out.println("Could not load: " + e.getMessage());
+            System.out.println("Error loading from database: " + e.getMessage());
         }
     }
 
-    // private void listAllItems() {
-    //     if (service.getAllItems().isEmpty()) {
-    //         System.out.println("(no items)");
-    //         return;
-    //     }
-    //     Optional<SortBy> sortBy = readSortBy();
-    //     if (sortBy.isEmpty()) {
-    //         return;
-    //     }
-    //     listItems(service.getSortedItems(sortBy.get()));
-    // }
+
+    private void listAllItems() {
+        if (service.getAllItems().isEmpty()) {
+            System.out.println("(no items)");
+            return;
+        }
+        Optional<SortBy> sortBy = readSortBy();
+        if (sortBy.isEmpty()) {
+            return;
+        }
+        listItems(service.getSortedItems(sortBy.get()));
+    }
 
     private void listItems(List<Item> items) {
         if (items.isEmpty()) {

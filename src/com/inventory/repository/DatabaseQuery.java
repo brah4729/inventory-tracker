@@ -1,21 +1,62 @@
+package com.inventory.repository;
 
-import com.inventory.service.DatabaseConnection;
+import com.inventory.model.Category;
+import com.inventory.model.Item;
 import java.io.IOException;
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class DatabaseQuery {
 
-    public static void GetItem(String[] args) {
+    public List<Item> getAll() throws SQLException, IOException{
 
-        String sql = "SELECT i.id, i.name, i.quantity, i.price, c.name AS category_name FROM items AS i, INNER JOIN categories AS c ON i.category_id = c.id";
-
+        String sql = "SELECT i.id, i.name, i.quantity, i.price, i.category_id, c.name AS category_name, c.description AS category_description FROM items AS i INNER JOIN categories AS c ON i.category_id = c.id ORDER BY i.id";
+        List<Item> items = new ArrayList<>();
         // Try-with-resources automatically closes the connection and statements
-        try (Connection conn = DatabaseConnection.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql); ResultSet rs = pstmt.executeQuery()) {
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement pstmt = conn.prepareStatement(sql);
+                ResultSet rs = pstmt.executeQuery()) {
             while (rs.next()) {
-                
+                Category category = new Category(
+                    rs.getInt("category_id"),
+                        rs.getString("category_name"),
+                        rs.getString("category_description"));
+                items.add(new Item(
+                        rs.getInt("id"),
+                        rs.getString("name"),
+                        rs.getInt("quantity"),
+                        rs.getDouble("price"),
+                        category));
             }
-        } catch (SQLException | IOException e) {
-            e.printStackTrace();
+        }
+        return items;
+    }
+    public List<Category> getAllCategories() throws SQLException, IOException {
+        String sql = "SELECT * FROM categories ORDER BY id";
+        List<Category> categories = new ArrayList<>();
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
+            while (rs.next()) {
+                categories.add(new Category(
+                        rs.getInt("id"),
+                        rs.getString("name"),
+                        rs.getString("description")));
+            }
+        }
+        return categories;
+    }
+    public void savetoDatabase(Item item) throws SQLException, IOException {
+        String sql = "INSERT INTO items (name, quantity, price, category_id) VALUES (?, ?, ?, ?)";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, item.getName());
+            pstmt.setInt(2, item.getQuantity());
+            pstmt.setDouble(3, item.getPrice());
+            pstmt.setInt(4, item.getCategory().getId());
+            pstmt.executeUpdate();
         }
     }
+
 }

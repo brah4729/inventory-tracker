@@ -1,4 +1,4 @@
-package com.inventory.service;
+package com.inventory.repository;
 
 import java.io.FileInputStream;
 import java.io.IOException;

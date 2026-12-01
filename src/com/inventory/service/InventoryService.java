@@ -4,6 +4,8 @@ import com.inventory.exception.OutOfStockException;
 import com.inventory.model.Category;
 import com.inventory.model.Item;
 import com.inventory.repository.InventoryRepository;
+import com.inventory.repository.DatabaseConnection;
+import com.inventory.repository.DatabaseQuery;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -86,14 +88,36 @@ public class InventoryService {
         }
         return results;
     }
-
-    public void save(Path path) throws IOException {
-        repository.saveToFile(path);
+    // preload all data from the database into the repository
+    public void loadFromDatabase() throws IOException {
+        DatabaseQuery dbQuery = new DatabaseQuery();
+        try {
+            List<Item> items = dbQuery.getAll();
+            for (Item item : items) {
+                repository.save(item);
+            }
+        } catch (Exception e) {
+            throw new IOException("Failed to load items from database: " + e.getMessage(), e);
+        }
     }
 
-    public void load(Path path) throws IOException {
-        repository.loadFromFile(path);
+    public void saveToDatabase() throws IOException {
+        DatabaseQuery dbQuery = new DatabaseQuery();
+        try {
+            for (Item item : repository.findAll()) {
+                dbQuery.savetoDatabase(item);
+            }
+        } catch (Exception e) {
+            throw new IOException("Failed to save item to database: " + e.getMessage(), e);
+        }
     }
+    // public void save(Path path) throws IOException {
+    //     repository.saveToFile(path);
+    // }
+
+    // public void load(Path path) throws IOException {
+    //     repository.loadFromFile(path);
+    // }
 
     private Item getItemOrThrow(int id) {
         Item item = repository.findById(id);
