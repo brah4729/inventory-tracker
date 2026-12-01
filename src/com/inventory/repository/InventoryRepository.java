@@ -37,68 +37,83 @@ public class InventoryRepository {
         return new ArrayList<>(currentItems.values());
     }
 
-    public boolean deleteById(int id) {
-        return currentItems.remove(id) != null;
+  
+    public void loadFromDatabase() throws SQLException, IOException {
+        List<Item> items = databaseQuery.getAll();
+        loadedItems.clear();
+        currentItems.clear();
+        for (Item item : items) {
+            loadedItems.put(item.getId(), item);
+        }
     }
 
-    /** Writes one item per line: id|name|quantity|price|category */
-    public void saveToFile(Path path) throws IOException {
-        List<String> lines = new ArrayList<>();
-        for (Item item : currentItems.values()) {
-            lines.add(item.getId() + "|" + item.getName() + "|" + item.getQuantity()
-                    + "|" + item.getPrice() + "|" + item.getCategory());
-        }
-        Files.write(path, lines);
+    public void loadCategoriesFromDatabase() throws SQLException, IOException {
+        List<Category> categories = databaseQuery.getAllCategories();
+        // You can store the categories in a suitable data structure if needed
     }
+
+    public void saveToDatabase(Item item) throws SQLException, IOException {
+        databaseQuery.savetoDatabase(item);
+    }
+
+    public void deleteFromDatabase(int id) throws SQLException, IOException {
+        databaseQuery.removeItemFromDatabase(id);
+    }
+
+      // public boolean deleteById(int id) {
+    // return currentItems.remove(id) != null;
+    // }
+
+    /** Writes one item per line: id|name|quantity|price|category */
+    // public void saveToFile(Path path) throws IOException {
+    // List<String> lines = new ArrayList<>();
+    // for (Item item : currentItems.values()) {
+    // lines.add(item.getId() + "|" + item.getName() + "|" + item.getQuantity()
+    // + "|" + item.getPrice() + "|" + item.getCategory());
+    // }
+    // Files.write(path, lines);
+    // }
 
     /**
      * Replaces the current ChangedItems with the contents of the file.
      * If the file does not exist, nothing changes.
      */
     // public void loadFromFile(Path path) throws IOException {
-    //     if (!Files.exists(path)) {
-    //         return;
-    //     }
-    public void loadFromDatabase() throws SQLException, IOException{
-        List<Item> items = databaseQuery.getAll();
-        loadedItems.clear();
-        currentItems.clear();
+    // if (!Files.exists(path)) {
+    // return;
+    // }
+    
+    // Parse into a temporary map first, so a bad file doesn't wipe current data.
+    // Map<Integer, Item> loaded = new LinkedHashMap<>();
+    // int maxId = 0;
+    // List<String> lines = Files.readAllLines(path);
 
-        for(Item item : items){
-            loadedItems.put(item.getId(), item);
-        }
+    // for (int i = 0; i < lines.size(); i++) {
+    // String line = lines.get(i).trim();
+    // if (line.isEmpty()) {
+    // continue;
+    // }
+    // String[] parts = line.split("\\|", -1);
+    // if (parts.length != 5) {
+    // throw new IOException("Wrong format on line " + (i + 1));
+    // }
+    // try {
+    // // int id = Integer.parseInt(parts[0]);
+    // // int quantity = Integer.parseInt(parts[2]);
+    // // double price = Double.parseDouble(parts[3]);
+    // // // Category category = Category(parts[4]);
+    // // loaded.put(id, new Item(id, parts[1], quantity, price));
+    // // maxId = Math.max(maxId, id);
+    // } catch (IllegalArgumentException e) {
+    // // NumberFormatException and Category.valueOf's error are both subclasses of
+    // this
+    // throw new IOException("Bad value on line " + (i + 1) + ": " +
+    // e.getMessage());
+    // }
+    // }
 
-    }
-
-        // Parse into a temporary map first, so a bad file doesn't wipe current data.
-        // Map<Integer, Item> loaded = new LinkedHashMap<>();
-        // int maxId = 0;
-        // List<String> lines = Files.readAllLines(path);
-
-        // for (int i = 0; i < lines.size(); i++) {
-        //     String line = lines.get(i).trim();
-        //     if (line.isEmpty()) {
-        //         continue;
-        //     }
-        //     String[] parts = line.split("\\|", -1);
-        //     if (parts.length != 5) {
-        //         throw new IOException("Wrong format on line " + (i + 1));
-        //     }
-        //     try {
-        //         // int id = Integer.parseInt(parts[0]);
-        //         // int quantity = Integer.parseInt(parts[2]);
-        //         // double price = Double.parseDouble(parts[3]);
-        //         // // Category category = Category(parts[4]);
-        //         // loaded.put(id, new Item(id, parts[1], quantity, price));
-        //         // maxId = Math.max(maxId, id);
-        //     } catch (IllegalArgumentException e) {
-        //         // NumberFormatException and Category.valueOf's error are both subclasses of this
-        //         throw new IOException("Bad value on line " + (i + 1) + ": " + e.getMessage());
-        //     }
-        // }
-
-        // ChangedItems.clear();
-        // ChangedItems.putAll(loaded);
-        // nextId = maxId + 1; // so new items don't reuse loaded ids
+    // ChangedItems.clear();
+    // ChangedItems.putAll(loaded);
+    // nextId = maxId + 1; // so new items don't reuse loaded ids
     // }
 }

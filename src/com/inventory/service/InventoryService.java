@@ -58,9 +58,11 @@ public class InventoryService {
         item.setQuantity(item.getQuantity() - amount);
     }
 
-    public void deleteItem(int id) {
-        if (!repository.deleteById(id)) {
-            throw new IllegalArgumentException("No item with id " + id);
+    public void deletefromDatabase(int id) {
+        try {
+            repository.deleteFromDatabase(id);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to delete item from database: " + e.getMessage(), e);
         }
     }
 
@@ -68,9 +70,9 @@ public class InventoryService {
         return repository.findAll();
     }
 
-    // public List<Item> getSortedItems(ItemSorter.SortBy sortBy) {
-    //     return ItemSorter.sort(repository.findAll(), sortBy);
-    // }
+    public List<Item> getSortedItems(ItemSorter.SortBy sortBy) {
+        return ItemSorter.sort(repository.findAll(), sortBy);
+    }
 
     public List<Item> searchItems(String keyword) {
         if (keyword == null || keyword.isBlank()) {
