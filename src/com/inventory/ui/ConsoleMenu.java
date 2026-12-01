@@ -33,7 +33,7 @@ public class ConsoleMenu {
             try {
                 switch (choice) {
                     case "1" -> addItem();
-                    case "2" -> listAllItems();
+                    // case "2" -> listAllItems();
                     case "3" -> addStock();
                     case "4" -> removeStock();
                     case "5" -> searchItems();
@@ -145,23 +145,25 @@ public class ConsoleMenu {
         try {
             service.loadFromDatabase();
             System.out.println("Items loaded from database.");
+            System.out.println("Current items in repository:");
+            listItems(service.getAllItems());
         } catch (IOException e) {
             System.out.println("Error loading from database: " + e.getMessage());
         }
     }
 
 
-    private void listAllItems() {
-        if (service.getAllItems().isEmpty()) {
-            System.out.println("(no items)");
-            return;
-        }
-        Optional<SortBy> sortBy = readSortBy();
-        if (sortBy.isEmpty()) {
-            return;
-        }
-        listItems(service.getSortedItems(sortBy.get()));
-    }
+    // private void listAllItems() {
+    //     if (service.getAllItems().isEmpty()) {
+    //         System.out.println("(no items)");
+    //         return;
+    //     }
+    //     Optional<SortBy> sortBy = readSortBy();
+    //     if (sortBy.isEmpty()) {
+    //         return;
+    //     }
+    //     listItems(service.getSortedItems(sortBy.get()));
+    // }
 
     private void listItems(List<Item> items) {
         if (items.isEmpty()) {
