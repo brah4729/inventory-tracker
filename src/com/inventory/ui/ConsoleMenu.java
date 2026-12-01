@@ -62,8 +62,8 @@ public class ConsoleMenu {
         System.out.println("5. Search by name");
         System.out.println("6. Low-stock report (<= " + LOW_STOCK_THRESHOLD + ")");
         System.out.println("7. Delete item");
-        System.out.println("8. Save to file");
-        System.out.println("9. Load from file");
+        System.out.println("8. Save to database");
+        System.out.println("9. Load from database");
         System.out.println("0. Exit");
         System.out.print("Choose: ");
     }
@@ -81,12 +81,10 @@ public class ConsoleMenu {
         if (price.isEmpty()) {
             return;
         }
-        // Optional<Category> category = readCategory("Pick category number");
-        // if (category.isEmpty()) {
-        //     return;
-        // }
-        // Item item = service.addItem(name.get(), quantity.get(), price.get(), category.get());
-        // System.out.println("Added: " + item);
+        Optional<String> categoryName = readString("Category");
+        if (categoryName.isEmpty()) {
+            return;
+        }
     }
 
     private void addStock() {

@@ -15,6 +15,8 @@ import java.util.Map;
  * The ONLY class that knows how items are stored.
  * Right now it uses an in-memory map and can save/load that map as a text file.
  */
+
+
 public class InventoryRepository {
     private final Map<Integer, Item> loadedItems = new LinkedHashMap<>();
     private final Map<Integer, Item> currentItems = new LinkedHashMap<>();
@@ -32,6 +34,7 @@ public class InventoryRepository {
     public Item findById(int id) {
         return currentItems.get(id); // returns null if not found
     }
+
 
     public List<Item> findAll() {
         return new ArrayList<>(currentItems.values());
@@ -82,7 +85,7 @@ public class InventoryRepository {
     // if (!Files.exists(path)) {
     // return;
     // }
-    
+
     // Parse into a temporary map first, so a bad file doesn't wipe current data.
     // Map<Integer, Item> loaded = new LinkedHashMap<>();
     // int maxId = 0;

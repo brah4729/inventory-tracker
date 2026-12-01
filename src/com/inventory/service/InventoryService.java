@@ -90,6 +90,7 @@ public class InventoryService {
         }
         return results;
     }
+
     // preload all data from the database into the repository
     public void loadFromDatabase() throws IOException {
         DatabaseQuery dbQuery = new DatabaseQuery();
@@ -113,13 +114,6 @@ public class InventoryService {
             throw new IOException("Failed to save item to database: " + e.getMessage(), e);
         }
     }
-    // public void save(Path path) throws IOException {
-    //     repository.saveToFile(path);
-    // }
-
-    // public void load(Path path) throws IOException {
-    //     repository.loadFromFile(path);
-    // }
 
     private Item getItemOrThrow(int id) {
         Item item = repository.findById(id);
@@ -127,5 +121,26 @@ public class InventoryService {
             throw new IllegalArgumentException("No item with id " + id);
         }
         return item;
+    }
+
+    public class autoSave {
+        // after 5 sec save to the database so user dont lose data when app crash
+        InventoryService service = new InventoryService(new InventoryRepository());
+        public void startAutoSave() {
+            Thread autoSaveThread = new Thread(() -> {
+                while (true) {
+                    try {
+                        Thread.sleep(5000); // Sleep for 5 seconds
+                        service.saveToDatabase();
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt(); // Restore interrupted status
+                        break; // Exit the loop if interrupted
+                    } catch (IOException e) {
+                        System.err.println("Error saving to database: " + e.getMessage());  
+        }
+                }
+            });
+            autoSaveThread.start();
+        }
     }
 }
