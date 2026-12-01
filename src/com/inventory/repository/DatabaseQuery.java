@@ -59,4 +59,36 @@ public class DatabaseQuery {
         }
     }
 
+    public void saveCategoryToDatabase(Category category) throws SQLException, IOException {
+        String sql = "INSERT INTO categories (name, description) VALUES (?, ?)";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, category.getName());
+            pstmt.setString(2, category.getDescription());
+            pstmt.executeUpdate();
+        }
+    }
+    
+    public void removeItemFromDatabase(int id) throws SQLException, IOException {
+        String sql = "DELETE FROM items WHERE id = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+        }
+    }
+
+    public void updateItemInDatabase(Item item) throws SQLException, IOException {
+        String sql = "UPDATE items SET name = ?, quantity = ?, price = ?, category_id = ? WHERE id = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, item.getName());
+            pstmt.setInt(2, item.getQuantity());
+            pstmt.setDouble(3, item.getPrice());
+            pstmt.setInt(4, item.getCategory().getId());
+            pstmt.setInt(5, item.getId());
+            pstmt.executeUpdate();
+        }
+    }
+    
 }
