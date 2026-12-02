@@ -133,7 +133,6 @@ public class InventoryService {
     public class autoSave {
         // after 5 sec save to the database so user dont lose data when app crash
         InventoryService service = new InventoryService(new InventoryRepository());
-
         public void startAutoSave() {
             Thread autoSaveThread = new Thread(() -> {
                 while (true) {

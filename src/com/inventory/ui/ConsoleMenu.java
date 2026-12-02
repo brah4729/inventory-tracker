@@ -14,9 +14,7 @@ import java.util.Scanner;
  * Handles input and output only. All rules are delegated to the service.
  */
 public class ConsoleMenu {
-
     private static final int LOW_STOCK_THRESHOLD = 5;
-
     private final InventoryService service;
     private final Scanner scanner = new Scanner(System.in);
 
@@ -80,7 +78,6 @@ public class ConsoleMenu {
         if (price.isEmpty()) {
             return;
         }
-        
         Optional<Category> category = readCategory("Category");
         if (category.isEmpty()) {
             return;

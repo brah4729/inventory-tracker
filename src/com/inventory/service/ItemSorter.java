@@ -6,15 +6,9 @@ import java.util.Comparator;
 import java.util.List;
 
 public final class ItemSorter {
-
     public enum SortBy {
         NAME_ASC, NAME_DESC, CATEGORY_ASC, CATEGORY_DESC, QUANT_ASC, QUANT_DESC
     }
-
-    private ItemSorter() {
-
-    }
-
     public static List<Item> sort(List<Item> items, SortBy sortBy) {
         List<Item> sorted = new ArrayList<>(items);
         Comparator<Item> byName = Comparator.comparing(Item::getName, String.CASE_INSENSITIVE_ORDER);

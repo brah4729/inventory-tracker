@@ -13,12 +13,9 @@ public class DatabaseConnection {
         try (FileInputStream fis = new FileInputStream(".env")) {
             props.load(fis);
         }
-
         String url = props.getProperty("DB_URL");
         String user = props.getProperty("DB_USER");
         String password = props.getProperty("DB_PASSWORD");
-
         return DriverManager.getConnection(url, user, password);
-
     }
 }

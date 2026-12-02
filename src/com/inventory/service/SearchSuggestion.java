@@ -4,8 +4,6 @@ import com.inventory.model.Item;
 import java.util.*;
 
 public class SearchSuggestion {
-
-
     public List<Item> suggestItems(List<Item> items, String input, int limit) {
         if (input == null || input .isBlank() || limit <= 0 ){
             return Collections.emptyList();
@@ -13,7 +11,6 @@ public class SearchSuggestion {
         String normalizedQuery = input.trim().toLowerCase();
         List<Item> startsWith = new ArrayList<>();
         List<Item> contains = new ArrayList<>();
-
         for (Item item : items) {
             String name = item.getName().toLowerCase();
             if (name.startsWith(normalizedQuery)) {
