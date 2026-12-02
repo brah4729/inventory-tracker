@@ -16,7 +16,6 @@ import java.util.Map;
  * Right now it uses an in-memory map and can save/load that map as a text file.
  */
 
-
 public class InventoryRepository {
     private final Map<Integer, Item> loadedItems = new LinkedHashMap<>();
     private final Map<Integer, Item> currentItems = new LinkedHashMap<>();
@@ -35,23 +34,27 @@ public class InventoryRepository {
         return currentItems.get(id); // returns null if not found
     }
 
+    public Item copyOf(Item item) {
+        return new Item(item.getId(), item.getName(), item.getQuantity(), item.getPrice(), item.getCategory());
+    }
 
     public List<Item> findAll() {
         return new ArrayList<>(currentItems.values());
     }
 
-  
     public void loadFromDatabase() throws SQLException, IOException {
         List<Item> items = databaseQuery.getAll();
         loadedItems.clear();
         currentItems.clear();
         for (Item item : items) {
             loadedItems.put(item.getId(), item);
+            currentItems.put(item.getId(), copyOf(item));
+            nextId = Math.max(nextId, item.getId() + 1);
         }
     }
 
-    public void loadCategoriesFromDatabase() throws SQLException, IOException {
-        List<Category> categories = databaseQuery.getAllCategories();
+    public List<Category> loadCategoriesFromDatabase() throws SQLException, IOException {
+        return databaseQuery.getAllCategories();
         // You can store the categories in a suitable data structure if needed
     }
 
@@ -63,7 +66,7 @@ public class InventoryRepository {
         databaseQuery.removeItemFromDatabase(id);
     }
 
-      // public boolean deleteById(int id) {
+    // public boolean deleteById(int id) {
     // return currentItems.remove(id) != null;
     // }
 

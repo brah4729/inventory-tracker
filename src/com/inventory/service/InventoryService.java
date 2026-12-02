@@ -22,6 +22,14 @@ public class InventoryService {
     public InventoryService(InventoryRepository repository) {
         this.repository = repository;
     }
+    public List<Category> getAllCategories() {
+        try {
+            DatabaseQuery dbQuery = new DatabaseQuery();
+            return repository.loadCategoriesFromDatabase();
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to load categories from database: " + e.getMessage(), e);
+        }
+    }
 
     public Item addItem(String name, int quantity, double price, Category category) {
         if (name == null || name.isBlank()) {

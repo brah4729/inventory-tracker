@@ -2,10 +2,10 @@ package com.inventory.ui;
 
 import com.inventory.exception.OutOfStockException;
 import com.inventory.model.Item;
+import com.inventory.model.Category;
 import com.inventory.service.InventoryService;
 import com.inventory.service.ItemSorter.SortBy;
 import java.io.IOException;
-import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
@@ -16,7 +16,6 @@ import java.util.Scanner;
 public class ConsoleMenu {
 
     private static final int LOW_STOCK_THRESHOLD = 5;
-    private static final Path SAVE_FILE = Path.of("inventory.txt");
 
     private final InventoryService service;
     private final Scanner scanner = new Scanner(System.in);
@@ -85,6 +84,11 @@ public class ConsoleMenu {
         if (categoryName.isEmpty()) {
             return;
         }
+        Optional<Category> category = readCategory("Category");
+        if (category.isEmpty()) {
+            return;
+        }
+        service.addItem(name.get(), quantity.get(), price.get(), category.get());
     }
 
     private void addStock() {
@@ -150,7 +154,6 @@ public class ConsoleMenu {
         }
     }
 
-
     private void listAllItems() {
         if (service.getAllItems().isEmpty()) {
             System.out.println("(no items)");
@@ -191,12 +194,24 @@ public class ConsoleMenu {
                 return Optional.empty();
             }
             switch (input) {
-                case "", "1" -> { return Optional.of(SortBy.NAME_ASC); }
-                case "2" -> { return Optional.of(SortBy.NAME_DESC); }
-                case "3" -> { return Optional.of(SortBy.CATEGORY_ASC); }
-                case "4" -> { return Optional.of(SortBy.CATEGORY_DESC); }
-                case "5" -> { return Optional.of(SortBy.QUANT_ASC); }
-                case "6" -> { return Optional.of(SortBy.QUANT_DESC); }
+                case "", "1" -> {
+                    return Optional.of(SortBy.NAME_ASC);
+                }
+                case "2" -> {
+                    return Optional.of(SortBy.NAME_DESC);
+                }
+                case "3" -> {
+                    return Optional.of(SortBy.CATEGORY_ASC);
+                }
+                case "4" -> {
+                    return Optional.of(SortBy.CATEGORY_DESC);
+                }
+                case "5" -> {
+                    return Optional.of(SortBy.QUANT_ASC);
+                }
+                case "6" -> {
+                    return Optional.of(SortBy.QUANT_DESC);
+                }
                 default -> System.out.println("Invalid choice.");
             }
         }
@@ -243,27 +258,24 @@ public class ConsoleMenu {
         }
     }
 
-    // private Optional<Category> readCategory(String prompt) {
-    //     Category[] values = Category.values();
-    //     System.out.println("Categories:");
-    //     for (int i = 0; i < values.length; i++) {
-    //         System.out.println("  " + (i + 1) + ". " + values[i]);
-    //     }
-    //     while (true) {
-    //         System.out.print(prompt + " (or 'b' to go back): ");
-    //         String input = scanner.nextLine().trim();
-    //         if (input.equalsIgnoreCase("b")) {
-    //             return Optional.empty();
-    //         }
-    //         try {
-    //             int choice = Integer.parseInt(input);
-    //             if (choice >= 1 && choice <= values.length) {
-    //                 return Optional.of(values[choice - 1]);
-    //             }
-    //             System.out.println("Out of range.");
-    //         } catch (NumberFormatException e) {
-    //             System.out.println("Please enter a whole number.");
-    //         }
-    //     }
-    // }
+    private Optional<Category> readCategory(String prompt) {
+        System.out.print(prompt + " (or 'b' to go back): ");
+        String input = scanner.nextLine().trim();
+        if (input.equalsIgnoreCase("b")) {
+            return Optional.empty();
+        }
+        for (Category category : service.getAllCategories()) {
+            if (category.getName().equalsIgnoreCase(input)) {
+                return Optional.of(category);
+            }
+        }
+        System.out.println("Invalid category. Please enter a valid category name.");
+        return readCategory(prompt);
+    }
+
+    private void startAutoSave() {
+        InventoryService.autoSave autoSave = service.new autoSave();
+        autoSave.startAutoSave();
+    }
+
 }
