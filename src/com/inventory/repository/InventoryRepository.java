@@ -66,6 +66,33 @@ public class InventoryRepository {
         databaseQuery.removeItemFromDatabase(id);
     }
 
+    public void synchronizeWithDatabase() throws SQLException, IOException {
+        for (Item item : currentItems.values()) {
+            Item baseline = loadedItems.get(item.getId());
+            if (baseline == null) {
+                databaseQuery.savetoDatabase(item);
+        } else if (changed(baseline, item)) {
+                databaseQuery.updateItemInDatabase(item);
+            }
+        }
+        for (Integer id : new ArrayList<>(loadedItems.keySet())) {
+            if (!currentItems.containsKey(id)) {
+                databaseQuery.removeItemFromDatabase(id);
+            }
+        }
+        loadFromDatabase(); // Refresh the loadedItems map after synchronization
+    }
+
+    private boolean changed(Item baseline, Item current) {
+        return !baseline.getName().equals(current.getName()) ||
+                baseline.getQuantity() != current.getQuantity() ||
+                baseline.getPrice() != current.getPrice() ||
+                !baseline.getCategory().equals(current.getCategory());
+    }
+
+    public boolean deleteById(int id) {
+        return currentItems.remove(id) != null;
+    }
     // public boolean deleteById(int id) {
     // return currentItems.remove(id) != null;
     // }

@@ -68,8 +68,12 @@ public class InventoryService {
     }
 
     public void deletefromDatabase(int id) {
+        if (repository.findById(id) == null) {
+            throw new IllegalArgumentException("No item with id " + id);
+        }
         try {
             repository.deleteFromDatabase(id);
+            repository.deleteById(id);
         } catch (Exception e) {
             throw new RuntimeException("Failed to delete item from database: " + e.getMessage(), e);
         }
@@ -108,15 +112,13 @@ public class InventoryService {
             throw new IOException("Failed to load items from database: " + e.getMessage(), e);
         }
     }
-    
+
     public void saveToDatabase() throws IOException {
         DatabaseQuery dbQuery = new DatabaseQuery();
         try {
-            for (Item item : repository.findAll()) {
-                dbQuery.savetoDatabase(item);
-            }
+            repository.synchronizeWithDatabase();
         } catch (Exception e) {
-            throw new IOException("Failed to save item to database: " + e.getMessage(), e);
+            throw new IOException("Failed to save items to database: " + e.getMessage(), e);
         }
     }
 
