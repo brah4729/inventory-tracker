@@ -129,25 +129,21 @@ public class InventoryService {
         }
         return item;
     }
-
-    public class autoSave {
-        // after 5 sec save to the database so user dont lose data when app crash
-        InventoryService service = new InventoryService(new InventoryRepository());
-        public void startAutoSave() {
-            Thread autoSaveThread = new Thread(() -> {
-                while (true) {
-                    try {
-                        Thread.sleep(5000); // Sleep for 5 seconds
-                        service.saveToDatabase();
-                    } catch (InterruptedException e) {
-                        Thread.currentThread().interrupt(); // Restore interrupted status
-                        break; // Exit the loop if interrupted
-                    } catch (IOException e) {
-                        System.err.println("Error saving to database: " + e.getMessage());
-                    }
+    public void autoSaveToDatabase() {
+        Thread t = new Thread(() -> {
+            while (true) {
+                try {
+                    Thread.sleep(60_000); // 1 minutes
+                    saveToDatabase();
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    break;
+                } catch (IOException e) {
+                    System.err.println("Auto-save failed: " + e.getMessage());
                 }
-            });
-            autoSaveThread.start();
-        }
+            }
+        });
+        t.setDaemon(true);
+        t.start();
     }
 }

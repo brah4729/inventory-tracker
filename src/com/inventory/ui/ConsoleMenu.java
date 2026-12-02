@@ -23,6 +23,7 @@ public class ConsoleMenu {
     }
 
     public void run() {
+        service.autoSaveToDatabase();
         boolean running = true;
         while (running) {
             printMenu();
@@ -265,11 +266,6 @@ public class ConsoleMenu {
         }
         System.out.println("Invalid category. Please enter a valid category name.");
         return readCategory(prompt);
-    }
-
-    private void startAutoSave() {
-        InventoryService.autoSave autoSave = service.new autoSave();
-        autoSave.startAutoSave();
     }
 
 }
