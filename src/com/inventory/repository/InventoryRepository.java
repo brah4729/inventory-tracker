@@ -87,7 +87,8 @@ public class InventoryRepository {
         return !baseline.getName().equals(current.getName()) ||
                 baseline.getQuantity() != current.getQuantity() ||
                 baseline.getPrice() != current.getPrice() ||
-                !baseline.getCategory().equals(current.getCategory());
+                baseline.getCategory().getId() != current.getCategory().getId();
+                
     }
 
     public boolean deleteById(int id) {

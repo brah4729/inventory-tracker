@@ -80,10 +80,7 @@ public class ConsoleMenu {
         if (price.isEmpty()) {
             return;
         }
-        Optional<String> categoryName = readString("Category");
-        if (categoryName.isEmpty()) {
-            return;
-        }
+        
         Optional<Category> category = readCategory("Category");
         if (category.isEmpty()) {
             return;
