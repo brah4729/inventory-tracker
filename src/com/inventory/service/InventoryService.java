@@ -22,6 +22,7 @@ public class InventoryService {
     public InventoryService(InventoryRepository repository) {
         this.repository = repository;
     }
+
     public List<Category> getAllCategories() {
         try {
             DatabaseQuery dbQuery = new DatabaseQuery();
@@ -101,17 +102,13 @@ public class InventoryService {
 
     // preload all data from the database into the repository
     public void loadFromDatabase() throws IOException {
-        DatabaseQuery dbQuery = new DatabaseQuery();
         try {
-            List<Item> items = dbQuery.getAll();
-            for (Item item : items) {
-                repository.save(item);
-            }
+            repository.loadFromDatabase();
         } catch (Exception e) {
             throw new IOException("Failed to load items from database: " + e.getMessage(), e);
         }
     }
-
+    
     public void saveToDatabase() throws IOException {
         DatabaseQuery dbQuery = new DatabaseQuery();
         try {
@@ -134,6 +131,7 @@ public class InventoryService {
     public class autoSave {
         // after 5 sec save to the database so user dont lose data when app crash
         InventoryService service = new InventoryService(new InventoryRepository());
+
         public void startAutoSave() {
             Thread autoSaveThread = new Thread(() -> {
                 while (true) {
@@ -144,8 +142,8 @@ public class InventoryService {
                         Thread.currentThread().interrupt(); // Restore interrupted status
                         break; // Exit the loop if interrupted
                     } catch (IOException e) {
-                        System.err.println("Error saving to database: " + e.getMessage());  
-        }
+                        System.err.println("Error saving to database: " + e.getMessage());
+                    }
                 }
             });
             autoSaveThread.start();
